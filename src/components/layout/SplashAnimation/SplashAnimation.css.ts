@@ -8,15 +8,14 @@ const fadeOut = keyframes({
 
 export const styles = {
   splash: style({
-    width: '100vw',
-    height: '100vh',
-    objectFit: 'fill',
+    width: '100%',
+    height: '100%',
+    objectFit: 'contain',
     display: 'flex',
     justifyContent: 'center',
     alignItems: 'center',
     position: 'fixed',
-    top: 0,
-    left: 0,
+    inset: 0,
     backgroundColor: vars.color.background,
     zIndex: 9999,
     animationName: fadeOut,

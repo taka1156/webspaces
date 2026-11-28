@@ -16,7 +16,7 @@
     "type-check": "tsc --noEmit",
     "test": "vitest run",
     "test-update": "vitest --update",
-    "storybook": "storybook dev -p 8000",
+    "storybook": "storybook dev -p 8000 --host 0.0.0.0",
     "build-storybook": "storybook build",
     "knip": "knip"
   },

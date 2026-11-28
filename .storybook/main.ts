@@ -50,8 +50,12 @@ const config: StorybookConfig = {
         name: 'storybook-relative-public-path',
         enforce: 'pre',
         transform(code, id) {
-          if (!id.includes('/src/') || !/\.(ts|tsx)$/.test(id)) return;
-          if (!/(['"`])\/img\//.test(code)) return;
+          if (!id.includes('/src/') || !/\.(ts|tsx)$/.test(id)) {
+            return;
+          }
+          if (!/(['"`])\/img\//.test(code)) {
+            return;
+          }
           return {
             code: code.replace(/(['"`])\/img\//g, '$1./img/'),
             map: null

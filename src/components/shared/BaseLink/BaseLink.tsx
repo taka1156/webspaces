@@ -5,47 +5,46 @@ import { styles } from './BaseLink.css';
 type BaseLinkProps = {
   /** リンク先のURL */
   href: string;
-  /** enableNewTabをtrueにすると、新しいタブでリンクを開く */
+  /** true にすると内部リンクも新しいタブで開く(外部リンクは常に新しいタブ) */
   enableNewTab?: boolean;
-} & Omit<React.ComponentProps<'a'>, 'ref'>;
+} & Omit<React.ComponentPropsWithoutRef<'a'>, 'href'>;
+
+/**
+ * next/link を使う(= 自サイト内の相対パス)なら true
+ *
+ * - `/about` `about` `#sec` `?q=1` → true
+ * - `https://` `http://` `//hoge.com` `mailto:` `tel:` → false
+ * - 自サイトを絶対URLで書いた場合も false(内部リンクは相対パスで書く運用)
+ */
+const enableNextLink = (href: string) => {
+  // スキーム付き(`http:foo` など)は相対パス扱いされうるので先に除外する
+  if (/^[a-z][a-z\d+.-]*:/i.test(href)) {
+    return false;
+  }
+
+  // .invalid は RFC 2606 で予約されたTLDなので、実在のドメインとは衝突しない
+  const BASE = 'http://internal.invalid';
+  try {
+    return new URL(href, BASE).origin === BASE;
+  } catch {
+    return false;
+  }
+};
 
 /**
  * リンクを表示するコンポーネント
  *
- * 内部リンクと外部リンクを判定して適切なタグを使用
- *
- * enableNewTabをtrueにすると、新しいタブでリンクを開く
+ * 自サイト内のリンクは next/link、それ以外は <a> を使い、新しいタブで開く。
  */
 export function BaseLink({
   href,
   className,
-  children,
   enableNewTab,
   ...props
 }: BaseLinkProps) {
   const classes = clsx(styles.link, className);
 
-  const isInternalLink = () => {
-    /**
-     * ルーティングか、外部リンクどちらか判定する。
-     * http:// または https:// で始まらなければ、内部リンク
-     */
-    return !/^https?:\/\//.test(href);
-  };
-
-  if (isInternalLink()) {
-    const newTabProps = enableNewTab
-      ? { target: '_blank', rel: 'noopener noreferrer' }
-      : {};
-
-    /* 内部リンク */
-    return (
-      <Link {...props} {...newTabProps} href={href} className={classes}>
-        {children}
-      </Link>
-    );
-  } else {
-    /* 外部リンク */
+  if (!enableNextLink(href)) {
     return (
       <a
         {...props}
@@ -53,9 +52,13 @@ export function BaseLink({
         target='_blank'
         rel='noopener noreferrer'
         className={classes}
-      >
-        {children}
-      </a>
+      />
     );
   }
+
+  const newTabProps = enableNewTab
+    ? { target: '_blank', rel: 'noopener noreferrer' }
+    : {};
+
+  return <Link {...props} {...newTabProps} href={href} className={classes} />;
 }

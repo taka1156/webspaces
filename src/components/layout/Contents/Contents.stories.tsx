@@ -3,7 +3,6 @@ import { TheCopyright } from '../TheCopyright/TheCopyright';
 import { TheNavigation } from '../TheNavigation/TheNavigation';
 import { COPYRIGHT_URL, ROUTES } from '@/constants';
 import { ComponentProps } from 'react';
-import { BaseTransition } from '@/components/shared/BaseTransition/BaseTransition';
 import '@/app/layout.css';
 
 const Contents = (
@@ -15,18 +14,16 @@ const Contents = (
     </header>
     <div className='container'>
       <main className='box'>
-        <BaseTransition timeout={1500} classNames='slide-in-up'>
-          <div
-            style={{
-              display: 'block',
-              height: '100vh',
-              padding: 0,
-              margin: '0 auto'
-            }}
-          >
-            コンテンツ
-          </div>
-        </BaseTransition>
+        <div
+          style={{
+            display: 'block',
+            height: '100vh',
+            padding: 0,
+            margin: '0 auto'
+          }}
+        >
+          コンテンツ
+        </div>
       </main>
       <footer>
         <TheCopyright {...args} />

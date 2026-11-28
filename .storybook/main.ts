@@ -20,6 +20,11 @@ const config: StorybookConfig = {
       }
     }
   },
+  // --host 0.0.0.0 で起動するため、Storybookサーバー全体のホスト検証を有効に保つ（Codespaces の転送URLのみ許可）
+  // NOTE: プレビューのモジュール配信は Vite が別途検証するため、viteFinal の server.allowedHosts にも同じ値が必要
+  core: {
+    allowedHosts: ['.app.github.dev']
+  },
   staticDirs: ['../public'],
   // NOTE: Codespacesの場合、CORSで動かない
   previewHead: (head) => {
@@ -45,8 +50,12 @@ const config: StorybookConfig = {
         name: 'storybook-relative-public-path',
         enforce: 'pre',
         transform(code, id) {
-          if (!id.includes('/src/') || !/\.(ts|tsx)$/.test(id)) return;
-          if (!/(['"`])\/img\//.test(code)) return;
+          if (!id.includes('/src/') || !/\.(ts|tsx)$/.test(id)) {
+            return;
+          }
+          if (!/(['"`])\/img\//.test(code)) {
+            return;
+          }
           return {
             code: code.replace(/(['"`])\/img\//g, '$1./img/'),
             map: null
@@ -62,7 +71,7 @@ const config: StorybookConfig = {
 
     config.server = {
       ...config.server,
-      allowedHosts: ['localhost'],
+      allowedHosts: ['localhost', '.app.github.dev'],
       ws: {
         ...config.server?.ws,
         clientPort: 443

@@ -16,7 +16,7 @@
     "type-check": "tsc --noEmit",
     "test": "vitest run",
     "test-update": "vitest --update",
-    "storybook": "storybook dev -p 8000",
+    "storybook": "storybook dev -p 8000 --host 0.0.0.0",
     "build-storybook": "storybook build",
     "knip": "knip"
   },
@@ -36,7 +36,6 @@
     "react-dom": "19.3.1",
     "react-scroll": "^1.9.0",
     "react-server-dom-webpack": "19.3.1",
-    "react-transition-group": "^4.4.5",
     "shiki": "^4.3.1",
     "usehooks-ts": "^3.1.1",
     "vinext": "1.4.6"
@@ -61,7 +60,6 @@
     "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",
     "@types/react-scroll": "^1.8.10",
-    "@types/react-transition-group": "^4.4.9",
     "@vanilla-extract/css": "^1.16.0",
     "@vanilla-extract/vite-plugin": "^5.2.2",
     "@vitejs/plugin-react": "^6.1.2",

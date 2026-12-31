@@ -56,7 +56,7 @@ taka1156 のサイトをまとめたモノレポ（pnpm workspaces）。
 
 `tests/visual/` に、書き出したブログとポートフォリオを Playwright でスクリーンショットするテストがある。`pnpm test:visual` は `tests/visual/fixtures/` のサンプルの記事・制作物を各アプリの `public/` に置き（`tests/visual/prepare.mjs`。pnpm sync したデータがあるときは上書きせずに止まる）、`pnpm build` で書き出してから、`astro preview`（ブログは 4321、ポートフォリオは 4322）で開いて撮る。撮るのはブログのトップと記事、ポートフォリオのトップで、PC（1280 x 800）と SP（390 x 844）の幅、ライトとダークのテーマで画面全体を撮る（`tests/visual/pages.spec.ts`、幅は `playwright.config.ts` の projects）。基準画像は `tests/visual/__screenshots__/` にある。
 
-- リンクカードの OGP（MonoKit の `/api/ogp`）と GitHub の草は、テストの中で固定の中身に差し替える。MonoKit の配布物（`tokens.css`・`components.js`）は本物を読むので、MonoKit の見た目が変わると差分が出る
+- リンクカードの OGP（MonoKit の `/api/ogp`）と GitHub の草は、テストの中で固定の中身に差し替える。MonoKit は依存のパッケージ（リリースの tgz）をビルドに入れるので、依存の版を上げて MonoKit の見た目が変わると差分が出る
 - CI：push と pull request のたびに Playwright 公式の Docker イメージ（`mcr.microsoft.com/playwright`、`@playwright/test` と同じバージョン）の中で回す。失敗すると差分のレポートを artifact `playwright-report` に、撮った画像を artifact `visual-baselines` に出す。基準画像がないページは撮った画像を基準にして失敗する
 - 手元で回す：フォントと描画はマシンごとに違うので、同じイメージの中で回す（イメージに pnpm が入っていないので、`packageManager` と同じ版を入れてから回す）
 

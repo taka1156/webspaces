@@ -197,6 +197,9 @@ importers:
       astro:
         specifier: 7.5.3
         version: 7.5.3(@types/node@26.6.12)(esbuild@0.28.2)(yaml@2.9.1)
+      mono-kit:
+        specifier: https://github.com/taka1156/mono-kit/releases/download/v0.2.0/mono-kit-0.2.0.tgz
+        version: https://github.com/taka1156/mono-kit/releases/download/v0.2.0/mono-kit-0.2.0.tgz
     devDependencies:
       '@resvg/resvg-js':
         specifier: 2.6.2
@@ -222,6 +225,9 @@ importers:
       astro:
         specifier: 7.5.3
         version: 7.5.3(@types/node@26.6.12)(esbuild@0.28.2)(yaml@2.9.1)
+      mono-kit:
+        specifier: https://github.com/taka1156/mono-kit/releases/download/v0.2.0/mono-kit-0.2.0.tgz
+        version: https://github.com/taka1156/mono-kit/releases/download/v0.2.0/mono-kit-0.2.0.tgz
     devDependencies:
       cms-sync:
         specifier: workspace:*
@@ -2400,6 +2406,18 @@ packages:
       kerberos: ^2.0.0
     peerDependenciesMeta:
       kerberos:
+        optional: true
+
+  mono-kit@https://github.com/taka1156/mono-kit/releases/download/v0.2.0/mono-kit-0.2.0.tgz:
+    resolution: {integrity: sha512-u2YlKfx5BspHA4GV3i19RnPVJ9lu3p3zGIZz3TlXOvpzs5iX0AJMjpW4h11jqUD7R+r5GFAgcuXhEki79ggCfA==, tarball: https://github.com/taka1156/mono-kit/releases/download/v0.2.0/mono-kit-0.2.0.tgz}
+    version: 0.2.0
+    peerDependencies:
+      hono: ^5.0.0
+      react: ^17.0.0 || ^18.0.0 || ^19.0.0
+    peerDependenciesMeta:
+      hono:
+        optional: true
+      react:
         optional: true
 
   mri@1.2.0:
@@ -4872,6 +4890,8 @@ snapshots:
       - '@types/node'
       - bufferutil
       - utf-8-validate
+
+  mono-kit@https://github.com/taka1156/mono-kit/releases/download/v0.2.0/mono-kit-0.2.0.tgz: {}
 
   mri@1.2.0: {}
 

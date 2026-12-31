@@ -12,8 +12,7 @@
     "deploy": "wrangler deploy"
   },
   "dependencies": {
-    "astro": "7.5.3",
-    "mono-kit": "https://github.com/taka1156/mono-kit/releases/download/v0.2.0/mono-kit-0.2.0.tgz"
+    "astro": "7.5.3"
   },
   "devDependencies": {
     "cms-sync": "workspace:*",

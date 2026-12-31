@@ -8,6 +8,9 @@ import profileImg from 'shared/img/icon/utils/prof2.png';
 // MonoKit のサーバー。リンクカード（mk-link-card の ogp-origin）はここの /api/ogp から OGP を読む
 const MONO_KIT_ORIGIN = 'https://mono-kit.taka1156.site';
 
+// MonoKit の配布物（components.js・tokens.css）
+const MONO_KIT_URL = `${MONO_KIT_ORIGIN}/cp`;
+
 const SITE_TITLE = 'webspaces blog';
 
 const SITE_DESCRIPTION =
@@ -73,6 +76,7 @@ const GITHUB_CONTRIBUTION_IMG = {
 
 export {
   MONO_KIT_ORIGIN,
+  MONO_KIT_URL,
   SITE_TITLE,
   SITE_DESCRIPTION,
   ROUTES,

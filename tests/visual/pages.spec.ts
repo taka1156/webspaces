@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test';
 
 // ブログとポートフォリオの各ページを、ライトとダークで画面全体を撮る（PC・SP は playwright.config.ts の projects）。
 // 記事・制作物は tests/visual/fixtures/ のサンプル。外から読むもの（リンクカードの OGP、GitHub の草）は
-// 固定の中身に差し替える。MonoKit はビルドに入る依存のパッケージを使う
+// 固定の中身に差し替え、MonoKit の配布物（tokens.css・components.js）だけは本物を読む
 
 const BLOG = 'http://localhost:4321';
 const PORTFOLIO = 'http://localhost:4322';

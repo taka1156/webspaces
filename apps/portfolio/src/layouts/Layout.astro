@@ -1,6 +1,6 @@
 ---
-import 'mono-kit/tokens.css';
-import { SITE_DESCRIPTION, SITE_TITLE } from '../constants';
+import { MONO_KIT_URL, SITE_DESCRIPTION, SITE_TITLE } from '../constants';
+import { fetchVersion, withVersion } from 'shared/utils/assetVersion';
 import { pageTitle as toPageTitle } from 'shared/utils/pageTitle';
 import logo from 'shared/img/icon/utils/logo-no-title.png';
 
@@ -18,6 +18,13 @@ const pageTitle = toPageTitle(SITE_TITLE, title);
 const OG_IMAGE = { path: logo.src, width: logo.width, height: logo.height };
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const ogImageUrl = new URL(OG_IMAGE.path, Astro.site).href;
+
+// 外部の配布物はビルド時の中身のハッシュを付けて読み込む（古いキャッシュが残らないように）
+const assetUrl = async (url: string) => withVersion(url, await fetchVersion(url));
+const [tokensCss, componentsJs] = await Promise.all([
+  assetUrl(`${MONO_KIT_URL}/tokens.css`),
+  assetUrl(`${MONO_KIT_URL}/components.js`)
+]);
 ---
 
 <!doctype html>
@@ -71,9 +78,8 @@ const ogImageUrl = new URL(OG_IMAGE.path, Astro.site).href;
         } catch {}
       })();
     </script>
-    <script>
-      import 'mono-kit';
-    </script>
+    <link rel="stylesheet" href={tokensCss} />
+    <script is:inline type="module" src={componentsJs}></script>
   </head>
   <body>
     <slot />

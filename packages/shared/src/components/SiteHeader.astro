@@ -18,7 +18,7 @@ const { brand, brandHref, routes, current } = Astro.props;
   <a slot="brand" class="brand" href={brandHref}>
     {brand}
   </a>
-  <mk-nav variant="plain">
+  <mk-nav frame="none">
     {routes.map((route) => (
       <a
         href={route.href}
@@ -48,7 +48,7 @@ const { brand, brandHref, routes, current } = Astro.props;
   close-label="閉じる"
 >
   <span slot="header">メニュー</span>
-  <mk-nav direction="vertical" variant="plain">
+  <mk-nav direction="vertical" frame="none">
     {routes.map((route) => (
       <a
         href={route.href}

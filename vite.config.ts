@@ -13,6 +13,10 @@ export default defineConfig({
     options: {
       typeAware: true,
       typeCheck: true
+    },
+    jsPlugins: [{ name: 'mono-kit', specifier: 'mono-kit/oxlint' }],
+    rules: {
+      'mono-kit/valid-usage': 'error'
     }
   },
   fmt: {
